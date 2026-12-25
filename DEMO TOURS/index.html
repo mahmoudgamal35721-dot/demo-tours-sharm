@@ -87,23 +87,29 @@ footer a{color:#ffb400;text-decoration:none}
 <p>📍 Sharm El Sheikh, Egypt</p>
 </footer>
 <script>
-let curr='EUR';
-const rates={EUR:1,USD:1.08,EGP:52};
-const symbols={EUR:'€',USD:'$',EGP:'EGP '};
-function setLang(lang, e){
-  document.querySelectorAll('[data-'+lang+']').forEach(el=>{el.textContent=el.getAttribute('data-'+lang)});
+let curr='EUR', lang='en';
+const labels={en:'From',ar:'من',ru:'От',it:'Da',tr:'İtibaren',de:'Ab'};
+function fmt(c,v){ return c==='EUR' ? v+'€' : (c==='USD' ? '$'+v : v+' EGP'); }
+function renderPrices(){
+  document.querySelectorAll('.price').forEach(el=>{
+    const v=el.getAttribute('data-price-'+curr.toLowerCase());
+    el.textContent = v ? labels[lang]+' '+fmt(curr,v) : '';
+  });
+}
+function setLang(l,e){
+  lang=l;
+  document.querySelectorAll('[data-'+l+']').forEach(el=>{el.textContent=el.getAttribute('data-'+l)});
   document.querySelectorAll('.lang-btn').forEach(b=>b.classList.remove('active'));
   if(e && e.target) e.target.classList.add('active');
-  document.documentElement.dir = lang==='ar' ? 'rtl' : 'ltr';
+  document.documentElement.dir = l==='ar' ? 'rtl' : 'ltr';
+  document.documentElement.lang = l;
+  renderPrices();
 }
 function setCurr(c, e){
- curr=c;
- document.querySelectorAll('.curr-btn').forEach(b=>b.classList.remove('active'));
- if(e && e.target) e.target.classList.add('active');
- document.querySelectorAll('.price').forEach(el=>{
-  const v=el.getAttribute('data-price-'+c.toLowerCase());
-  el.textContent = v ? 'From '+(c==='EUR'? v+'€' : symbols[c]+v) : '';
- });
+  curr=c;
+  document.querySelectorAll('.curr-btn').forEach(b=>b.classList.remove('active'));
+  if(e && e.target) e.target.classList.add('active');
+  renderPrices();
 }
 </script>
 </body>
