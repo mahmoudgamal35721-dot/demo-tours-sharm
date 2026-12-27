@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rovana Trip - Sharm El Sheikh</title>
+<meta name="description" content="Trip details, price and WhatsApp booking with Rovana Trip in Sharm El Sheikh.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Rovana Trip">
+<meta property="og:title" content="Rovana Trip - Sharm El Sheikh">
+<meta property="og:description" content="Diving and boat trips, safaris and water sports in Sharm El Sheikh. Book on WhatsApp.">
+<meta property="og:url" content="https://rovanatrip.com/">
+<meta property="og:image" content="https://rovanatrip.com/images/sea-intro-dive.jpg.jpeg">
+<meta property="og:image:width" content="1600">
+<meta property="og:image:height" content="900">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0a2e4d">
+<link rel="canonical" href="https://rovanatrip.com/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns=%27http://www.w3.org/2000/svg%27%20viewBox=%270%200%2064%2064%27%3E%3Crect%20width=%2764%27%20height=%2764%27%20rx=%2712%27%20fill=%27%230a2e4d%27/%3E%3Ctext%20x=%2732%27%20y=%2745%27%20font-family=%27Arial,sans-serif%27%20font-size=%2730%27%20font-weight=%27bold%27%20text-anchor=%27middle%27%20fill=%27%23ffb400%27%3ERT%3C/text%3E%3C/svg%3E">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
+body{background:#f5f7fa;color:#222}
+header{background:#0a2e4d;color:#fff;padding:15px 20px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px}
+.logo{font-size:24px;font-weight:900;color:#fff;text-decoration:none}.logo span{color:#ffb400}
+.controls{display:flex;gap:8px;flex-wrap:wrap}
+.controls button{background:#fff;border:none;padding:8px 12px;border-radius:20px;cursor:pointer;font-weight:700}
+.controls button.active{background:#ffb400}
+.wrap{max-width:900px;margin:0 auto;padding:0 15px 40px}
+.back{display:inline-block;margin:18px 0 10px;color:#0a2e4d;text-decoration:none;font-weight:700}
+.hero{width:100%;height:260px;object-fit:cover;border-radius:14px;display:block}
+h1{font-size:26px;margin:16px 0 8px}
+.desc{font-size:17px;color:#333;line-height:1.5}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}
+.chip{background:#fff;border:1px solid #e2e8ef;border-radius:20px;padding:7px 12px;font-size:14px;font-weight:700;color:#0a2e4d}
+.price{font-size:24px;font-weight:900;color:#0a2e4d;margin:8px 0 4px}
+.note{font-size:13px;color:#5b6b7c;margin-bottom:18px}
+.cta{display:block;text-align:center;background:#25D366;color:#fff;padding:16px;border-radius:30px;text-decoration:none;font-weight:800;font-size:18px}
+.ask{margin-top:16px;background:#fff;border-radius:14px;padding:16px;font-size:15px;color:#33414f;line-height:1.6}
+.ask b{color:#0a2e4d}
+footer{text-align:center;padding:26px 15px;color:#5b6b7c;font-size:14px}
+footer a{color:#0a2e4d;text-decoration:none;font-weight:700}
+@media(min-width:700px){.hero{height:380px}h1{font-size:34px}}
+</style>
+</head>
+<body>
+<header>
+  <a class="logo" href="index.html">ROVANA <span>TRIP</span></a>
+  <div class="controls" id="langs">
+    <button class="lang-btn active" onclick="setLang('en',event)">EN</button>
+    <button class="lang-btn" onclick="setLang('ar',event)">AR</button>
+    <button class="lang-btn" onclick="setLang('ru',event)">RU</button>
+    <button class="lang-btn" onclick="setLang('it',event)">IT</button>
+    <button class="lang-btn" onclick="setLang('tr',event)">TR</button>
+    <button class="lang-btn" onclick="setLang('de',event)">DE</button>
+  </div>
+  <div class="controls" id="currs">
+    <button class="curr-btn active" onclick="setCurr('EUR',event)">&euro; EUR</button>
+    <button class="curr-btn" onclick="setCurr('USD',event)">$ USD</button>
+    <button class="curr-btn" onclick="setCurr('EGP',event)">EGP</button>
+  </div>
+</header>
+<div class="wrap">
+  <a class="back" id="back" href="index.html">&larr; All trips</a>
+  <img class="hero" id="hero" alt="">
+  <h1 id="title"></h1>
+  <p class="desc" id="desc"></p>
+  <div class="chips" id="chips"></div>
+  <div class="price" id="price"></div>
+  <div class="note" id="note"></div>
+  <a class="cta" id="cta" target="_blank" rel="noopener">&#128241; Book on WhatsApp</a>
+  <div class="ask" id="ask"></div>
+</div>
+<footer>
+  <a href="index.html">Rovana Trip</a> &middot; Sharm El Sheikh, Egypt &middot; WhatsApp +20 107 088 7170
+</footer>
+<script>
+const TRIPS = [{"slug": "super-safari", "title": {"en": "Super Safari", "ar": "سوبر سفاري", "ru": "Супер Сафари", "it": "Super Safari", "tr": "Süper Safari", "de": "Super Safari"}, "desc": {"en": "Quad + Camel + Bedouin Dinner + Show", "ar": "كواد + جمل + عشاء بدوي + شو", "ru": "Квадроцикл + Верблюд + Ужин", "it": "Quad + Cammello + Cena", "tr": "Quad + Deve + Akşam Yemeği", "de": "Quad + Kamel + Abendessen"}, "chips": [{"en": "⏰ 6 Hours", "ar": "⏰ 6 ساعات"}, {"en": "🍽️ Dinner", "ar": "🍽️ عشاء"}], "price": {"eur": "35", "usd": "37.47", "egp": "2019"}, "img": "images/safari-super.jpg.jpeg"}, {"slug": "sunset-quad-safari", "title": {"en": "Sunset Quad Safari", "ar": "كواد الغروب", "ru": "Квадроцикл на закате", "it": "Quad al tramonto", "tr": "Gün Batımı Quad", "de": "Sunset Quad Safari"}, "desc": {"en": "Quad ride in desert at sunset + tea", "ar": "كواد في الصحراء وقت الغروب + شاي", "ru": "Квадроцикл в пустыне на закате", "it": "Quad nel deserto al tramonto", "tr": "Gün batımında çölde quad", "de": "Quad in der Wüste bei Sonnenuntergang"}, "chips": [{"en": "⏰ 3 Hours", "ar": "⏰ 3 ساعات"}, {"en": "🌅 Sunset", "ar": "🌅 غروب"}], "price": {"eur": "20", "usd": "21.41", "egp": "1154"}, "img": "images/safari-sunset-quad.jpg.jpeg"}, {"slug": "buggy-safari", "title": {"en": "Buggy Safari", "ar": "سفاري باجي", "ru": "Багги Сафари", "it": "Buggy Safari", "tr": "Buggy Safari", "de": "Buggy Safari"}, "desc": {"en": "Buggy car in desert + Bedouin tea", "ar": "عربية باجي في الصحراء + شاي بدوي", "ru": "Багги в пустыне + чай", "it": "Buggy nel deserto + tè", "tr": "Çölde buggy + çay", "de": "Buggy in der Wüste + Tee"}, "chips": [{"en": "⏰ 3 Hours", "ar": "⏰ 3 ساعات"}, {"en": "👨‍👩‍👧 Family", "ar": "👨‍👩‍👧 عائلي"}], "price": {"eur": "25", "usd": "26.76", "egp": "1442"}, "img": "images/safari-buggy.jpg.jpeg"}, {"slug": "bedouin-dinner", "title": {"en": "Bedouin Dinner", "ar": "العشاء البدوي", "ru": "Бедуинский ужин", "it": "Cena beduina", "tr": "Bedevi Akşam Yemeği", "de": "Beduinen Abendessen"}, "desc": {"en": "Camel ride + Dinner + Oriental show + Stars", "ar": "ركوب جمل + عشاء + شو شرقي + نجوم", "ru": "Верблюд + Ужин + Шоу", "it": "Cammello + Cena + Spettacolo", "tr": "Deve + Yemek + Gösteri", "de": "Kamel + Abendessen + Show"}, "chips": [{"en": "⏰ 4 Hours", "ar": "⏰ 4 ساعات"}, {"en": "🍽️ Dinner", "ar": "🍽️ عشاء"}], "price": {"eur": "38", "usd": "40.68", "egp": "2192"}, "img": "images/safari-bedouin.jpg.jpeg"}, {"slug": "dahab-trip", "title": {"en": "Dahab Trip", "ar": "رحلة دهب", "ru": "Поездка в Дахаб", "it": "Viaggio a Dahab", "tr": "Dahab Gezisi", "de": "Dahab Ausflug"}, "desc": {"en": "Blue Hole + Canyon + Dahab City + Lunch", "ar": "البلو هول + الكانيون + مدينة دهب + غداء", "ru": "Голубая дыра + Каньон + Дахаб", "it": "Blue Hole + Canyon + Dahab", "tr": "Blue Hole + Kanyon + Dahab", "de": "Blue Hole + Canyon + Dahab"}, "chips": [{"en": "⏰ Full Day", "ar": "⏰ يوم كامل"}, {"en": "🍽️ Lunch", "ar": "🍽️ غداء"}], "price": {"eur": "45", "usd": "48.17", "egp": "2596"}, "img": "images/safari-dahab.jpg.jpeg"}, {"slug": "ras-mohamed-by-bus", "title": {"en": "Ras Mohamed by Bus", "ar": "رأس محمد بالباص", "ru": "Рас-Мохаммед на автобусе", "it": "Ras Mohamed in bus", "tr": "Otobüsle Ras Mohamed", "de": "Ras Mohamed mit Bus"}, "desc": {"en": "Bus to Ras Mohamed + Snorkel + Mangrove + Magic Lake", "ar": "باص لرأس محمد + سنوركل + المانجروف + البحيرة السحرية", "ru": "Автобус в Рас-Мохаммед + снорклинг", "it": "Bus a Ras Mohamed + snorkeling", "tr": "Otobüsle Ras Mohamed + şnorkel", "de": "Bus nach Ras Mohamed + Schnorcheln"}, "chips": [{"en": "⏰ 6-7 Hours", "ar": "⏰ 6-7 ساعات"}, {"en": "🤿 Snorkel", "ar": "🤿 سنوركل"}], "price": {"eur": "36", "usd": "38.54", "egp": "2076"}, "img": "images/safari-ras-mohamed.jpg.jpeg"}, {"slug": "tiran-island", "title": {"en": "Tiran Island", "ar": "جزيرة تيران", "ru": "Остров Тиран", "it": "Isola di Tiran", "tr": "Tiran Adası", "de": "Tiran Insel"}, "desc": {"en": "Boat + 3 Snorkel stops + Lunch + Drinks", "ar": "مركب + 3 وقفات سنوركل + غداء + مشروبات", "ru": "Лодка + 3 остановки + Обед", "it": "Barca + 3 soste + Pranzo", "tr": "Tekne + 3 durak + Öğle yemeği", "de": "Boot + 3 Stopps + Mittagessen"}, "chips": [{"en": "⏰ 8 Hours", "ar": "⏰ 8 ساعات"}, {"en": "🍽️ Lunch", "ar": "🍽️ غداء"}], "price": {"eur": "42", "usd": "44.96", "egp": "2423"}, "img": "images/sea-tiran.jpg.jpeg"}, {"slug": "ras-mohamed-by-boat", "title": {"en": "Ras Mohamed by Boat", "ar": "رأس محمد بالمركب", "ru": "Рас-Мохаммед на лодке", "it": "Ras Mohamed in barca", "tr": "Tekneyle Ras Mohamed", "de": "Ras Mohamed mit Boot"}, "desc": {"en": "Boat + White Island + Snorkel + Lunch", "ar": "مركب + الجزيرة البيضاء + سنوركل + غداء", "ru": "Лодка + Белый остров + Снорклинг", "it": "Barca + Isola Bianca + Snorkeling", "tr": "Tekne + Beyaz Ada + Şnorkel", "de": "Boot + White Island + Schnorcheln"}, "chips": [{"en": "⏰ 8 Hours", "ar": "⏰ 8 ساعات"}, {"en": "🍽️ Lunch", "ar": "🍽️ غداء"}], "price": {"eur": "42", "usd": "44.96", "egp": "2423"}, "img": "images/sea-ras-mohamed.jpg.jpeg"}, {"slug": "evening-dinner-cruise", "title": {"en": "Evening Dinner Cruise", "ar": "رحلة العشاء المسائية", "ru": "Вечерний круиз с ужином", "it": "Crociera serale con cena", "tr": "Akşam Yemekli Tekne", "de": "Abendliche Dinner-Kreuzfahrt"}, "desc": {"en": "Dinner on boat + Show + Music", "ar": "عشاء على المركب + شو + موسيقى", "ru": "Ужин на лодке + Шоу", "it": "Cena in barca + Spettacolo", "tr": "Teknede akşam yemeği + Gösteri", "de": "Abendessen auf dem Boot + Show"}, "chips": [{"en": "⏰ 3 Hours", "ar": "⏰ 3 ساعات"}, {"en": "🌙 Evening", "ar": "🌙 مسائي"}], "price": {"eur": "35", "usd": "37.47", "egp": "2019"}, "img": "images/sea-evening.jpg.jpeg"}, {"slug": "glass-boat", "title": {"en": "Glass Boat", "ar": "القارب الزجاجي", "ru": "Лодка со стеклянным дном", "it": "Barca con fondo di vetro", "tr": "Cam Tabanlı Tekne", "de": "Glasbodenboot"}, "desc": {"en": "See coral & fish without swimming - 2 Hours", "ar": "شوف الشعاب والسمك من غير ما تنزل المية - ساعتين", "ru": "Кораллы и рыбы без плавания", "it": "Coralli e pesci senza nuotare", "tr": "Yüzmeden mercanları gör", "de": "Korallen & Fische ohne Schwimmen"}, "chips": [{"en": "⏰ 2 Hours", "ar": "⏰ ساعتين"}, {"en": "👨‍👩‍👧 Family", "ar": "👨‍👩‍👧 عائلي"}], "price": {"eur": "19", "usd": "20.34", "egp": "1096"}, "img": "images/sea-glass.jpg.jpeg"}, {"slug": "intro-dive", "title": {"en": "Intro Dive", "ar": "غطسة تجريبية", "ru": "Пробное погружение", "it": "Immersione di prova", "tr": "Tanıtım Dalışı", "de": "Schnuppertauchen"}, "desc": {"en": "First dive with instructor - 30 min underwater", "ar": "أول غطسة مع مدرب - 30 دقيقة تحت المية", "ru": "Первое погружение с инструктором", "it": "Prima immersione con istruttore", "tr": "Eğitmenle ilk dalış", "de": "Erster Tauchgang mit Lehrer"}, "chips": [{"en": "⏰ Half Day", "ar": "⏰ نص يوم"}, {"en": "🤿 Equipment", "ar": "🤿 معدات"}], "price": {"eur": "45", "usd": "48.17", "egp": "2596"}, "img": "images/sea-intro-dive.jpg.jpeg"}, {"slug": "open-water-course", "title": {"en": "Open Water Course", "ar": "كورس المياه المفتوحة", "ru": "Курс Open Water", "it": "Corso Open Water", "tr": "Open Water Kursu", "de": "Open Water Kurs"}, "desc": {"en": "3-4 Days - PADI Certificate - Full Equipment", "ar": "3-4 أيام - شهادة PADI - كل المعدات", "ru": "3-4 дня - сертификат PADI", "it": "3-4 giorni - certificato PADI", "tr": "3-4 Gün - PADI Sertifikası", "de": "3-4 Tage - PADI Zertifikat"}, "chips": [{"en": "⏰ 3-4 Days", "ar": "⏰ 3-4 أيام"}, {"en": "📜 PADI", "ar": "📜 شهادة PADI"}], "price": {"eur": "399", "usd": "427.13", "egp": "23014"}, "img": "images/sea-open-water-course.jpg.jpeg"}, {"slug": "advanced-open-water-course", "title": {"en": "Advanced Open Water Course", "ar": "كورس الغطس المتقدم", "ru": "Курс Advanced Open Water", "it": "Corso Advanced Open Water", "tr": "Advanced Open Water Kursu", "de": "Advanced Open Water Kurs"}, "desc": {"en": "2 Days - 5 Dives - PADI Certificate", "ar": "يومين - 5 غطسات - شهادة PADI", "ru": "2 дня - 5 погружений - сертификат PADI", "it": "2 giorni - 5 immersioni - certificato PADI", "tr": "2 Gün - 5 Dalış - PADI Sertifikası", "de": "2 Tage - 5 Tauchgänge - PADI Zertifikat"}, "chips": [{"en": "⏰ 2 Days", "ar": "⏰ يومين"}, {"en": "📜 PADI", "ar": "📜 شهادة PADI"}], "price": {"eur": "329", "usd": "352.19", "egp": "18977"}, "img": "images/sea-advanced.jpg.jpeg"}, {"slug": "private-boat", "title": {"en": "Private Boat", "ar": "مركب خاص", "ru": "Частная лодка", "it": "Barca privata", "tr": "Özel Tekne", "de": "Privates Boot"}, "desc": {"en": "Private boat for family - Snorkel + Lunch - Up to 10 persons", "ar": "مركب خاص للعيلة - سنوركل + غداء - لحد 10 أشخاص", "ru": "Частная лодка для семьи", "it": "Barca privata per famiglia", "tr": "Aile için özel tekne", "de": "Privates Boot für Familie"}, "chips": [{"en": "⏰ 8 Hours", "ar": "⏰ 8 ساعات"}, {"en": "👨‍👩‍👧 Private", "ar": "👨‍👩‍👧 خاص"}], "price": {"eur": "749", "usd": "801.8", "egp": "43202"}, "img": "images/sea-private-boat.jpg.jpeg"}, {"slug": "parasailing", "title": {"en": "Parasailing", "ar": "الباراسيلينج", "ru": "Парасейлинг", "it": "Parasailing", "tr": "Parasailing", "de": "Parasailing"}, "desc": {"en": "Fly over Red Sea - 10 min flight", "ar": "طير فوق البحر الأحمر - 10 دقايق", "ru": "Полет над Красным морем", "it": "Vola sul Mar Rosso", "tr": "Kızıldeniz üzerinde uç", "de": "Flug über dem Roten Meer"}, "chips": [{"en": "⏰ 10 Min", "ar": "⏰ 10 دقايق"}, {"en": "📸 Photos", "ar": "📸 صور"}], "price": {"eur": "34", "usd": "36.4", "egp": "1961"}, "img": "images/water-parasailing.jpg.jpeg"}, {"slug": "banana-boat", "title": {"en": "Banana Boat", "ar": "البانانا", "ru": "Банан", "it": "Banana Boat", "tr": "Banana Bot", "de": "Banana Boot"}, "desc": {"en": "Fun ride with friends - 15 min", "ar": "رحلة ممتعة مع صحابك - 15 دقيقة", "ru": "Веселая поездка - 15 мин", "it": "Giro divertente - 15 min", "tr": "Eğlenceli tur - 15 dk", "de": "Spaßfahrt - 15 Min"}, "chips": [{"en": "⏰ 15 Min", "ar": "⏰ 15 دقيقة"}, {"en": "👨‍👩‍👧 Group", "ar": "👨‍👩‍👧 مجموعة"}], "price": {"eur": "15", "usd": "16.06", "egp": "865"}, "img": "images/water-banana.jpg.jpeg"}, {"slug": "tube-boat", "title": {"en": "Tube Boat", "ar": "التيوب", "ru": "Тюбинг", "it": "Tube Boat", "tr": "Tube Bot", "de": "Tube Boot"}, "desc": {"en": "Tube ride - 15 min adrenaline", "ar": "رحلة التيوب - 15 دقيقة أدرينالين", "ru": "Поездка на тюбе - 15 мин", "it": "Giro in tube - 15 min", "tr": "Tube turu - 15 dk", "de": "Tube Fahrt - 15 Min"}, "chips": [{"en": "⏰ 15 Min", "ar": "⏰ 15 دقيقة"}, {"en": "⚡ Adrenaline", "ar": "⚡ أدرينالين"}], "price": {"eur": "15", "usd": "16.06", "egp": "865"}, "img": "images/water-tube.jpg.jpeg"}, {"slug": "speed-boat", "title": {"en": "Speed Boat", "ar": "السبيد بوت", "ru": "Скоростная лодка", "it": "Motoscafo", "tr": "Sürat Teknesi", "de": "Speedboot"}, "desc": {"en": "Private speed boat - 30 min - Up to 4 persons", "ar": "سبيد بوت خاص - 30 دقيقة - لحد 4 أشخاص", "ru": "Частная скоростная лодка", "it": "Motoscafo privato", "tr": "Özel sürat teknesi", "de": "Privates Speedboot"}, "chips": [{"en": "⏰ 30 Min", "ar": "⏰ 30 دقيقة"}, {"en": "👨‍👩‍👧 Private", "ar": "👨‍👩‍👧 خاص"}], "price": {"eur": "50", "usd": "53.53", "egp": "2884"}, "img": "images/water-speedboat.jpg.jpeg"}];
+const T = {
+  en: {back:'&larr; All trips', note:'From price per person. Final price depends on your hotel and group size - confirm on WhatsApp.', ask:'<b>Anything you want to check before booking?</b> Ask us on WhatsApp: what is included, pickup time from your hotel, group size, or a different date. We reply on WhatsApp.', cta:'\ud83d\udceb Book on WhatsApp', from:'From'},
+  ar: {back:'&rarr; كل الرحلات', note:'السعر يبدأ من، للفرد. السعر النهائي حسب فندقك وعدد الأشخاص - أكّد على واتساب.', ask:'<b>عايز تعرف حاجة قبل الحجز؟</b> اسألنا على واتساب: إيه اللي داخل في السعر، ميعاد الالتقاط من فندقك، عدد الأفراد، أو يوم تاني. بنرد على واتساب.', cta:'\ud83d\udceb احجز على واتساب', from:'من'},
+  ru: {back:'&larr; Все поездки', note:'Цена от, за человека. Итоговая цена зависит от отеля и размера группы - уточните в WhatsApp.', ask:'<b>Хотите что-то уточнить перед бронированием?</b> Напишите нам в WhatsApp: что входит, время трансфера, размер группы или другая дата.', cta:'\ud83d\udceb Забронировать в WhatsApp', from:'От'},
+  it: {back:'&larr; Tutti i tour', note:'Prezzo a persona a partire da. Il prezzo finale dipende dall hotel e dal numero di persone - conferma su WhatsApp.', ask:'<b>Vuoi verificare qualcosa prima di prenotare?</b> Scrivici su WhatsApp: cosa e incluso, orario di pick-up, numero di persone o un altra data.', cta:'\ud83d\udceb Prenota su WhatsApp', from:'Da'},
+  tr: {back:'&larr; Tum turlar', note:'Kisi basi baslangic fiyati. Kesin fiyat otelinize ve kisi sayisina gore degisir - WhatsApp tan onaylayin.', ask:'<b>Rezervasyondan once sormak istediginiz bir sey var mi?</b> WhatsApp tan yazin: neler dahil, otelden alinma saati, kisi sayisi veya farkli bir tarih.', cta:'\ud83d\udceb WhatsApp ile rezervasyon', from:'Itibaren'},
+  de: {back:'&larr; Alle Touren', note:'Preis pro Person ab. Der Endpreis hangt von Hotel und Gruppengrosse ab - bitte uber WhatsApp bestatigen.', ask:'<b>Mochten Sie vor der Buchung etwas klaren?</b> Schreiben Sie uns auf WhatsApp: was inklusive ist, Abholzeit vom Hotel, Gruppengrosse oder ein anderes Datum.', cta:'\ud83d\udceb Uber WhatsApp buchen', from:'Ab'}
+};
+let lang='en', curr='EUR';
+const slug = new URLSearchParams(location.search).get('t');
+const trip = TRIPS.find(x=>x.slug===slug) || TRIPS[0];
+function fmt(c,v){ return c==='EUR' ? v+'\u20ac' : (c==='USD' ? '$'+v : v+' EGP'); }
+function render(){
+  const t=T[lang];
+  document.documentElement.lang=lang;
+  document.documentElement.dir = lang==='ar' ? 'rtl' : 'ltr';
+  document.getElementById('title').textContent = trip.title[lang] || trip.title.en;
+  document.getElementById('desc').textContent = trip.desc[lang] || trip.desc.en;
+  document.getElementById('hero').src = trip.img;
+  document.getElementById('hero').alt = trip.title.en;
+  document.getElementById('chips').innerHTML = trip.chips.map(c=>'<span class="chip">'+(lang==='ar'?(c.ar||c.en):c.en)+'</span>').join('');
+  const v = trip.price[curr.toLowerCase()] || trip.price.eur;
+  document.getElementById('price').textContent = t.from+' '+fmt(curr,v);
+  document.getElementById('note').textContent = t.note;
+  document.getElementById('ask').innerHTML = t.ask;
+  document.getElementById('back').innerHTML = t.back;
+  const cta=document.getElementById('cta');
+  cta.textContent=t.cta;
+  const msg = lang==='ar' ? 'مرحبا، عايز أحجز: '+(trip.title.ar||trip.title.en)+' - Rovana Trip' : 'Hi Rovana Trip, I want '+trip.title.en;
+  cta.href='https://wa.me/201070887170?text='+encodeURIComponent(msg);
+  document.title = (trip.title[lang]||trip.title.en)+' - Rovana Trip';
+}
+function setLang(l,e){ lang=l; document.querySelectorAll('.lang-btn').forEach(b=>b.classList.remove('active')); if(e&&e.target)e.target.classList.add('active'); render(); }
+function setCurr(c,e){ curr=c; document.querySelectorAll('.curr-btn').forEach(b=>b.classList.remove('active')); if(e&&e.target)e.target.classList.add('active'); render(); }
+render();
+</script>
+</body>
+</html>
