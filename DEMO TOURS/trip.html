@@ -184,7 +184,7 @@ function render(){
   inf += '<h3>'+hd.exc+'</h3><ul>'+(trip.exc||[]).map(i=>'<li class="n">'+pick(i)+'</li>').join('')+'</ul>';
   inf += '<h3>'+hd.can+'</h3><div class="cancel">'+CANCEL[L]+'</div>';
   document.getElementById('info').innerHTML = inf;
-  document.title = (trip.title[lang]||trip.title.en)+' - Rovana Trip';
+  document.title = (trip.title[lang]||trip.title.en)+' - Rovana Trip'; var md=document.querySelector('meta[name=description]'); if(md) md.setAttribute('content', trip.title.en+' in Sharm El Sheikh from '+trip.price.eur+' EUR per person. '+trip.desc.en); var og=document.querySelector('meta[property="og:description"]'); if(og) og.setAttribute('content', md?md.getAttribute('content'):'');
 }
 
 const BK_EP = 'https://api.web3forms.com/submit';
