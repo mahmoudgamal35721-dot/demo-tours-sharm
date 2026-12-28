@@ -54,6 +54,8 @@ footer a{color:#0a2e4d;text-decoration:none;font-weight:700}
 .book h3{font-size:18px;color:#0a2e4d;margin:0 0 6px}
 .book p.bk-sub{font-size:14px;color:#5b6b7c;line-height:1.5;margin:0 0 14px}
 .book label{display:block;font-size:13px;font-weight:700;color:#33414f;margin:10px 0 4px}
+.book textarea{width:100%;padding:11px 12px;border:1px solid #dbe3ec;border-radius:10px;font-size:15px;font-family:inherit;background:#fbfcfe;color:#1b2733;resize:vertical;min-height:76px}
+.book textarea:focus{outline:none;border-color:#ffb400;background:#fff}
 .book input,.book select{width:100%;padding:11px 12px;border:1px solid #dbe3ec;border-radius:10px;font-size:15px;font-family:inherit;background:#fbfcfe;color:#1b2733}
 .book input:focus,.book select:focus{outline:none;border-color:#ffb400;background:#fff}
 .bk-row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
@@ -122,6 +124,10 @@ footer a{color:#0a2e4d;text-decoration:none;font-weight:700}
       </div>
       <label for="bk-hotel" data-en="Your hotel in Sharm" data-ar="فندقك في شرم">Your hotel in Sharm</label>
       <input id="bk-hotel" name="hotel" type="text" autocomplete="off" required>
+      <label for="bk-email" data-en="Your email" data-ar="إيميلك" data-ru="Ваш e-mail" data-it="La tua email" data-tr="E-posta adresiniz" data-de="Ihre E-Mail">Your email</label>
+      <input id="bk-email" name="email" type="email" autocomplete="email" inputmode="email" placeholder="you@example.com" required>
+      <label for="bk-notes" data-en="Anything else we should know? (optional)" data-ar="أي حاجة تحب تضيفها؟ (اختياري)" data-ru="Что-то ещё? (необязательно)" data-it="Qualcos'altro? (facoltativo)" data-tr="Eklemek istediğiniz bir şey var mı? (isteğe bağlı)" data-de="Noch etwas, das wir wissen sollten? (optional)">Anything else we should know? (optional)</label>
+      <textarea id="bk-notes" name="notes" rows="3"></textarea>
       <input class="bk-hp" id="bk-honey" name="_honey" type="text" tabindex="-1" autocomplete="off">
       <button class="bk-submit" id="bk-submit" type="submit" data-en="Send my booking" data-ar="ابعت الحجز">Send my booking</button>
       <div class="bk-status" id="bk-status"></div>
@@ -168,7 +174,7 @@ function render(){
   document.getElementById('ask').innerHTML = t.ask;
   document.querySelectorAll('[data-en]').forEach(function(el){
     if(el.classList && el.classList.contains('bk-submit')) return;
-    el.textContent = (lang==='ar' ? (el.getAttribute('data-ar')||el.getAttribute('data-en')) : el.getAttribute('data-en'));
+    el.textContent = (el.getAttribute('data-'+lang)||el.getAttribute('data-en'));
   });
   var bs=document.getElementById('bk-submit');
   if(bs) bs.textContent = (lang==='ar' ? (bs.getAttribute('data-ar')||bs.getAttribute('data-en')) : bs.getAttribute('data-en'));
@@ -205,14 +211,19 @@ const BK_KEY = '360590d7-7255-4b48-9bea-7e233b7fdfc1';
     ev.preventDefault();
     var L = lang==='ar' ? 'ar' : 'en';
     var g=function(id){return document.getElementById(id).value.trim();};
-    var name=g('bk-name'), date=g('bk-date'), adults=g('bk-adults'), children=g('bk-children'), hotel=g('bk-hotel'), phone=g('bk-phone');
+    var name=g('bk-name'), date=g('bk-date'), adults=g('bk-adults'), children=g('bk-children'), hotel=g('bk-hotel'), phone=g('bk-phone'), email=g('bk-email'), notes=g('bk-notes');
     var missing=[];
     if(!name)missing.push(L==='ar'?'الاسم':'your name');
     if(!date)missing.push(L==='ar'?'التاريخ':'the date');
     if(!hotel)missing.push(L==='ar'?'الفندق':'your hotel');
     if(!phone)missing.push(L==='ar'?'التليفون':'your phone');
+    if(!email)missing.push(L==='ar'?'الإيميل':'your email');
     if(missing.length){
       setStatus('err', (L==='ar'?'ناقص: ':'Please add ')+missing.join(L==='ar'?'، ':', '));
+      return;
+    }
+    if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)){
+      setStatus('err', L==='ar'?'الإيميل مش مظبوط، راجعه.':'That email does not look right, please check it.');
       return;
     }
     var tripName = trip.title[L] || trip.title.en;
@@ -230,7 +241,7 @@ const BK_KEY = '360590d7-7255-4b48-9bea-7e233b7fdfc1';
       'access_key': BK_KEY,
       'from_name': 'Rovana Trip website',
       'subject': 'Booking: '+trip.title.en+' - '+date,
-      'Trip': trip.title.en, 'Name': name, 'Date': date, 'Adults': adults, 'Children': children, 'Hotel': hotel, 'Phone': phone,
+      'Trip': trip.title.en, 'Name': name, 'Date': date, 'Adults': adults, 'Children': children, 'Hotel': hotel, 'Phone': phone, 'Email': email, 'Notes': notes,
       'botcheck': false
     })}).then(function(r){return r.json();}).then(function(j){
       if(String(j.success)!=='true') throw new Error(j.message||'failed');
