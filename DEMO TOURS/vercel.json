@@ -1203,6 +1203,66 @@
     {
       "source": "/:lang(ar|ru|it|tr|de)/",
       "destination": "/index.html?lang=:lang"
+    },
+    {
+      "source": "/:lang(ar|ru|it|tr|de)/about",
+      "destination": "/about.html?lang=:lang"
+    },
+    {
+      "source": "/about",
+      "destination": "/about.html"
+    },
+    {
+      "source": "/:lang(ar|ru|it|tr|de)/contact",
+      "destination": "/contact.html?lang=:lang"
+    },
+    {
+      "source": "/contact",
+      "destination": "/contact.html"
+    },
+    {
+      "source": "/:lang(ar|ru|it|tr|de)/terms",
+      "destination": "/terms.html?lang=:lang"
+    },
+    {
+      "source": "/terms",
+      "destination": "/terms.html"
+    },
+    {
+      "source": "/:lang(ar|ru|it|tr|de)/cancellation",
+      "destination": "/cancellation.html?lang=:lang"
+    },
+    {
+      "source": "/cancellation",
+      "destination": "/cancellation.html"
+    },
+    {
+      "source": "/:lang(ar|ru|it|tr|de)/privacy",
+      "destination": "/privacy.html?lang=:lang"
+    },
+    {
+      "source": "/privacy",
+      "destination": "/privacy.html"
+    },
+    {
+      "source": "/refund",
+      "destination": "/cancellation.html"
+    },
+    {
+      "source": "/refund-policy",
+      "destination": "/cancellation.html"
+    },
+    {
+      "source": "/cancellation-policy",
+      "destination": "/cancellation.html"
+    },
+    {
+      "source": "/privacy-policy",
+      "destination": "/privacy.html"
+    },
+    {
+      "source": "/terms-and-conditions",
+      "destination": "/terms.html"
     }
   ]
 }
