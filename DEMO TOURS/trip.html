@@ -160,7 +160,7 @@ function render(){
     document.getElementById('title').textContent=nf.t;
     document.getElementById('desc').textContent=nf.b;
     document.getElementById('chips').innerHTML='';
-    document.getElementById('back').innerHTML='&larr; '+(T[lang].back||'All trips');
+    document.getElementById('back').innerHTML=(T[lang].back||'&larr; All trips');
     ['hero','price','note','ask','cta','book','info'].forEach(function(id){var e=document.getElementById(id); if(e) e.style.display='none';});
     document.title=nf.t+' | Rovana Trip';
     return;
@@ -206,7 +206,7 @@ const BK_KEY = '360590d7-7255-4b48-9bea-7e233b7fdfc1';
   var t=new Date(); t.setMinutes(t.getMinutes()-t.getTimezoneOffset());
   d.min=t.toISOString().slice(0,10);
   var STATUS={
-    missing:function(M,a){ return M.missing+(a.list||[]).join(M.sep); },
+    missing:function(M,a){ return M.missing+(a.list||[]).map(function(k){return M[k]||k;}).join(M.sep); },
     badEmail:function(M){ return M.badEmail; },
     sending:function(M){ return M.sending; },
     ok:function(M){ return M.ok; },
@@ -228,11 +228,11 @@ const BK_KEY = '360590d7-7255-4b48-9bea-7e233b7fdfc1';
     var g=function(id){return document.getElementById(id).value.trim();};
     var name=g('bk-name'), date=g('bk-date'), adults=g('bk-adults'), children=g('bk-children'), hotel=g('bk-hotel'), phone=g('bk-phone'), email=g('bk-email'), notes=g('bk-notes');
     var missing=[];
-    if(!name)missing.push(M.name);
-    if(!date)missing.push(M.date);
-    if(!hotel)missing.push(M.hotel);
-    if(!phone)missing.push(M.phone);
-    if(!email)missing.push(M.email);
+    if(!name)missing.push('name');
+    if(!date)missing.push('date');
+    if(!hotel)missing.push('hotel');
+    if(!phone)missing.push('phone');
+    if(!email)missing.push('email');
     if(missing.length){
       setStatus('err','missing',{list:missing});
       return;
