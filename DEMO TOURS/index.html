@@ -51,7 +51,7 @@ footer a{color:#ffb400;text-decoration:none}
 .card img{transition:opacity .15s}
 .card a:hover img{opacity:.92}
 </style>
-<script defer src="/_vercel/insights/script.js"></script></head>
+<script defer src="/_vercel/insights/script.js"></script><link rel="alternate" hreflang="en" href="https://rovanatrip.com/"><link rel="alternate" hreflang="ar" href="https://rovanatrip.com/ar"><link rel="alternate" hreflang="ru" href="https://rovanatrip.com/ru"><link rel="alternate" hreflang="it" href="https://rovanatrip.com/it"><link rel="alternate" hreflang="tr" href="https://rovanatrip.com/tr"><link rel="alternate" hreflang="de" href="https://rovanatrip.com/de"><link rel="alternate" hreflang="x-default" href="https://rovanatrip.com/"></head>
 <body>
 <header>
 <div class="logo">ROVANA <span>TRIP</span></div>
@@ -143,6 +143,7 @@ function setLang(l,e){
   document.documentElement.lang = l;
   renderPrices();
   renderWa();
+  try{ fixLinks(l); history.replaceState(null,'',langHome(l)); }catch(err){}
 }
 function setCurr(c, e){
   curr=c;
@@ -150,6 +151,27 @@ function setCurr(c, e){
   if(e && e.target) e.target.classList.add('active');
   renderPrices();
 }
+
+function langHome(l){ return l==='en'?'/':'/'+l; }
+function fixLinks(l){
+  var home=langHome(l);
+  document.querySelectorAll('a').forEach(function(a){
+    var h=a.getAttribute('href')||'';
+    var mm=h.match(/^\/?(?:[a-z]{2}\/)?trip\.html(\?.*)?$/);
+    if(mm){ a.setAttribute('href',(l==='en'?'/trip.html':'/'+l+'/trip.html')+(mm[1]||'')); return; }
+    if(h==='index.html'||h==='/'||/^\/(ar|ru|it|tr|de)$/.test(h)) a.setAttribute('href',home);
+  });
+}
+(function(){
+  var m=location.pathname.match(/^\/(ar|ru|it|tr|de)(\/|$)/);
+  var q=(new URLSearchParams(location.search).get('lang')||'');
+  var L=m?m[1]:((['ar','ru','it','tr','de'].indexOf(q)>=0)?q:'en');
+  var btn=[].slice.call(document.querySelectorAll('.lang-btn')).filter(function(b){return b.textContent.trim().toLowerCase()===L;})[0];
+  setLang(L,{target:btn||null});
+  if(btn) btn.classList.add('active');
+  fixLinks(L);
+  try{ history.replaceState(null,'',langHome(L)); }catch(e){}
+})();
 </script>
 </body>
 </html>
