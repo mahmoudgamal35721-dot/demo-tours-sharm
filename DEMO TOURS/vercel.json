@@ -1,0 +1,7 @@
+{
+  "rewrites": [
+    { "source": "/:lang(ar|ru|it|tr|de)", "destination": "/index.html?lang=:lang" },
+    { "source": "/:lang(ar|ru|it|tr|de)/", "destination": "/index.html?lang=:lang" },
+    { "source": "/:lang(ar|ru|it|tr|de)/trip.html", "destination": "/trip.html?lang=:lang" }
+  ]
+}
