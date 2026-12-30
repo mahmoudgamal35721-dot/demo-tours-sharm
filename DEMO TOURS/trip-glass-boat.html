@@ -182,7 +182,7 @@ function render(){
   }
   document.getElementById('title').textContent = trip.title[lang] || trip.title.en;
   document.getElementById('desc').textContent = trip.desc[lang] || trip.desc.en;
-  document.getElementById('hero').src = trip.img;
+  document.getElementById('hero').src = '/' + String(trip.img).replace(/^\/+/, '');
   document.getElementById('hero').alt = trip.title.en;
   if(window.__lastStatus) window.__setStatus(window.__lastStatus.kind, window.__lastStatus.key, window.__lastStatus.args);
   document.getElementById('chips').innerHTML = trip.chips.map(c=>'<span class="chip">'+(c[lang]||c.en)+'</span>').join('');
@@ -314,4 +314,5 @@ function fixLinks(l){
 </script>
 </body>
 </html>
+
 
