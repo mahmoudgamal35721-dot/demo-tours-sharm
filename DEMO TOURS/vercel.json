@@ -1,6 +1,70 @@
 {
   "rewrites": [
     {
+      "source": "/all-trips",
+      "destination": "/all-trips.html"
+    },
+    {
+      "source": "/ar/all-trips",
+      "destination": "/i18n/ar-all-trips.html"
+    },
+    {
+      "source": "/ru/all-trips",
+      "destination": "/i18n/ru-all-trips.html"
+    },
+    {
+      "source": "/it/all-trips",
+      "destination": "/i18n/it-all-trips.html"
+    },
+    {
+      "source": "/tr/all-trips",
+      "destination": "/i18n/tr-all-trips.html"
+    },
+    {
+      "source": "/de/all-trips",
+      "destination": "/i18n/de-all-trips.html"
+    },
+    {
+      "source": "/ar",
+      "destination": "/i18n/ar-home.html"
+    },
+    {
+      "source": "/ar/",
+      "destination": "/i18n/ar-home.html"
+    },
+    {
+      "source": "/ru",
+      "destination": "/i18n/ru-home.html"
+    },
+    {
+      "source": "/ru/",
+      "destination": "/i18n/ru-home.html"
+    },
+    {
+      "source": "/it",
+      "destination": "/i18n/it-home.html"
+    },
+    {
+      "source": "/it/",
+      "destination": "/i18n/it-home.html"
+    },
+    {
+      "source": "/tr",
+      "destination": "/i18n/tr-home.html"
+    },
+    {
+      "source": "/tr/",
+      "destination": "/i18n/tr-home.html"
+    },
+    {
+      "source": "/de",
+      "destination": "/i18n/de-home.html"
+    },
+    {
+      "source": "/de/",
+      "destination": "/i18n/de-home.html"
+    },
+    {
       "source": "/:lang(ar|ru|it|tr|de)/trip.html",
       "has": [
         {
