@@ -4,11 +4,11 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Parasailing | Rovana Trip</title>
-<meta name="description" content="Fly over Red Sea - 10 min flight. From 34€ per person. Book on WhatsApp.">
+<meta name="description" content="Fly over Red Sea - 10 min flight. 34€ per person. Book on WhatsApp.">
 <meta property="og:type" content="product">
 <meta property="og:site_name" content="Rovana Trip">
 <meta property="og:title" content="Parasailing - Rovana Trip">
-<meta property="og:description" content="Fly over Red Sea - 10 min flight. From 34€ per person. Book on WhatsApp.">
+<meta property="og:description" content="Fly over Red Sea - 10 min flight. 34€ per person. Book on WhatsApp.">
 <meta property="og:url" content="https://rovanatrip.com/trip.html?t=parasailing">
 <meta property="og:image" content="https://rovanatrip.com/images/water-parasailing.jpg.jpeg">
 <meta property="og:image:width" content="1600">
@@ -16,7 +16,7 @@
 <meta property="og:locale" content="en_US">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Parasailing - Rovana Trip">
-<meta name="twitter:description" content="Fly over Red Sea - 10 min flight. From 34€ per person. Book on WhatsApp.">
+<meta name="twitter:description" content="Fly over Red Sea - 10 min flight. 34€ per person. Book on WhatsApp.">
 <meta name="twitter:image" content="https://rovanatrip.com/images/water-parasailing.jpg.jpeg">
 <link rel="canonical" href="https://rovanatrip.com/trip.html?t=parasailing">
 <link rel="alternate" hreflang="en" href="https://rovanatrip.com/trip.html?t=parasailing">
@@ -188,7 +188,7 @@ function render(){
   if(window.__lastStatus) window.__setStatus(window.__lastStatus.kind, window.__lastStatus.key, window.__lastStatus.args);
   document.getElementById('chips').innerHTML = trip.chips.map(c=>'<span class="chip">'+(c[lang]||c.en)+'</span>').join('');
   const v = trip.price[curr.toLowerCase()] || trip.price.eur;
-  document.getElementById('price').textContent = t.from+' '+fmt(curr,v);
+  document.getElementById('price').textContent = fmt(curr,v);
   document.getElementById('note').textContent = t.note;
   document.getElementById('ask').innerHTML = t.ask;
   document.querySelectorAll('[data-en]').forEach(function(el){
@@ -315,6 +315,7 @@ function fixLinks(l){
 </script>
 </body>
 </html>
+
 
 
 
