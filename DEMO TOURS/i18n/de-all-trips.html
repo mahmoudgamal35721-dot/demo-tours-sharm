@@ -149,7 +149,7 @@ function setLang(l,e){
   document.documentElement.lang = l;
   renderPrices();
   renderWa();
-  try{ fixLinks(l); history.replaceState(null,'',langHome(l)); }catch(err){}
+  try{ fixLinks(l); history.replaceState(null,'',l==='en'?'/all-trips.html':'/'+l+'/all-trips'); }catch(err){}
 }
 function setCurr(c, e){
   curr=c;
@@ -176,7 +176,7 @@ function fixLinks(l){
   setLang(L,{target:btn||null});
   if(btn) btn.classList.add('active');
   fixLinks(L);
-  try{ history.replaceState(null,'',langHome(L)); }catch(e){}
+  try{ history.replaceState(null,'',L==='en'?'/all-trips.html':'/'+L+'/all-trips'); }catch(e){}
 })();
 </script>
 <script>
@@ -193,5 +193,6 @@ function fixLinks(l){
 </script>
 </body>
 </html>
+
 
 
