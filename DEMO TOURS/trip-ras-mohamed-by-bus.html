@@ -83,6 +83,7 @@ footer nav a{margin:0 6px;display:inline-block;font-size:13px}
 <body>
 <header>
   <a class="logo" href="index.html">ROVANA <span>TRIP</span></a>
+  <a data-page="all-trips" href="/all-trips" style="color:#fff;text-decoration:none;font-weight:800;font-size:14px;border:1px solid rgba(255,255,255,.5);padding:7px 14px;border-radius:20px;white-space:nowrap" data-en="All trips" data-ar="كل الرحلات" data-ru="Все туры" data-it="Tutti i tour" data-tr="Tüm turlar" data-de="Alle Touren">All trips</a>
   <div class="controls" id="langs">
     <button class="lang-btn active" onclick="setLang('en',event)">EN</button>
     <button class="lang-btn" onclick="setLang('ar',event)">AR</button>
@@ -98,7 +99,7 @@ footer nav a{margin:0 6px;display:inline-block;font-size:13px}
   </div>
 </header>
 <div class="wrap">
-  <a class="back" id="back" href="index.html">&larr; All trips</a>
+  <a class="back" id="back" href="/all-trips" data-page="all-trips">&larr; All trips</a>
   <img class="hero" id="hero" alt="">
   <h1 id="title"></h1>
   <p class="desc" id="desc"></p>
@@ -314,5 +315,6 @@ function fixLinks(l){
 </script>
 </body>
 </html>
+
 
 
