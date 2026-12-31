@@ -224,7 +224,7 @@ function render(){
   document.getElementById('chips').innerHTML = trip.chips.map(c=>'<span class="chip">'+(c[lang]||c.en)+'</span>').join('');
   const v = trip.price[curr.toLowerCase()] || trip.price.eur;
   document.getElementById('price').textContent = fmt(curr,v);
-  document.getElementById('note').textContent = t.note;
+  document.getElementById('note').textContent = '';
   if(window.__bkTotal) window.__bkTotal();
   var __kid=Math.round(v*0.5);
   var __kidTxt=t.kid.replace('{p}', fmt(curr,__kid));
