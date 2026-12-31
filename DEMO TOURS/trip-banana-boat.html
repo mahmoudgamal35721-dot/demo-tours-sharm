@@ -156,11 +156,13 @@ footer nav a{margin:0 6px;display:inline-block;font-size:13px}
           <select id="bk-adults" name="adults"></select>
         </div>
         <div>
-          <label for="bk-children" data-en="Children" data-ar="أطفال" data-ru="Дети" data-it="Bambini" data-tr="Çocuk" data-de="Kinder">Children</label>
+          <label for="bk-children" data-en="Children (5-10.5)" data-ar="أطفال (5-10.5)" data-ru="Дети (5-10,5)" data-it="Bambini (5-10,5)" data-tr="Çocuk (5-10,5)" data-de="Kinder (5-10,5)">Children</label>
           <select id="bk-children" name="children"></select>
           <div class="kid-hint" id="kid-hint"></div>
         </div>
       </div>
+      <label for="bk-infants" data-en="Infants (under 5) - free" data-ar="رضع (أقل من 5 سنين) - مجانًا" data-ru="Младенцы (до 5 лет) - бесплатно" data-it="Neonati (sotto i 5 anni) - gratis" data-tr="Bebekler (5 yaş altı) - ücretsiz" data-de="Kleinkinder (unter 5) - kostenlos">Infants (under 5) - free</label>
+      <select id="bk-infants" name="infants"></select>
       <div class="bk-total" id="bk-total"></div>
       <label for="bk-hotel" data-en="Your hotel in Sharm" data-ar="فندقك في شرم" data-ru="Ваш отель в Шарме" data-it="Il tuo hotel a Sharm" data-tr="Sharm'daki oteliniz" data-de="Ihr Hotel in Sharm">Your hotel in Sharm</label>
       <input id="bk-hotel" name="hotel" type="text" autocomplete="off" required>
@@ -222,7 +224,7 @@ function render(){
   document.getElementById('note').textContent = '';
   if(window.__bkTotal) window.__bkTotal();
   var __kid=Math.round(v*0.5);
-  var __kidTxt=t.kid.replace('{p}', fmt(curr,__kid));
+  var __kidTxt=((KIDTXT[lang]||KIDTXT.en)).replace('{p}', fmt(curr,__kid));
   var __k1=document.getElementById('kid'); if(__k1) __k1.textContent=__kidTxt;
   var __k2=document.getElementById('kid-hint'); if(__k2) __k2.textContent=__kidTxt;
   document.getElementById('ask').innerHTML = t.ask;
@@ -254,6 +256,8 @@ const BK_KEY = '360590d7-7255-4b48-9bea-7e233b7fdfc1';
   var a=document.getElementById('bk-adults'), c=document.getElementById('bk-children');
   for(var i=1;i<=12;i++){var o=document.createElement('option');o.value=String(i);o.textContent=String(i);if(i===2)o.selected=true;a.appendChild(o);}
   for(var j=0;j<=8;j++){var p=document.createElement('option');p.value=String(j);p.textContent=String(j);if(j===0)p.selected=true;c.appendChild(p);}
+  var inf=document.getElementById('bk-infants');
+  if(inf){for(var q=0;q<=8;q++){var o3=document.createElement('option');o3.value=String(q);o3.textContent=String(q);inf.appendChild(o3);}}
   var d=document.getElementById('bk-date');
   var t=new Date(); t.setMinutes(t.getMinutes()-t.getTimezoneOffset());
   t.setDate(t.getDate()+1);d.min=t.toISOString().slice(0,10);
@@ -263,6 +267,7 @@ const BK_KEY = '360590d7-7255-4b48-9bea-7e233b7fdfc1';
     it:{total:'Totale',park_boat:'Ingresso al parco si paga in loco',park_inc:'Ingresso al parco incluso'},
     tr:{total:'Toplam',park_boat:'Park girişi gün içinde ödenir',park_inc:'Park girişi dahil'},
     de:{total:'Gesamt',park_boat:'Parkgebühr wird vor Ort bezahlt',park_inc:'Parkgebühr inklusive'}};
+  var KIDTXT={"en": "Children 5-10.5: 50% of the price ({p}). Under 5 free - don't count them. 10.5 and over pay the adult rate.", "ar": "الأطفال من 5 لـ10.5 سنة: 50% من السعر ({p}). أقل من 5 سنين مجانًا - متحسبهمش. من 10.5 سنة وطالع بسعر الفرد.", "ru": "Дети 5-10,5 лет: 50 % от цены ({p}). До 5 лет бесплатно - не считайте их. От 10,5 лет - цена взрослого.", "it": "Bambini 5-10,5 anni: 50% del prezzo ({p}). Sotto i 5 anni gratis - non contarli. Da 10,5 anni prezzo adulto.", "tr": "5-10,5 yaş çocuklar: fiyatın %50'si ({p}). 5 yaş altı ücretsiz - saymayın. 10,5 yaş ve üzeri yetişkin fiyatı.", "de": "Kinder 5-10,5 Jahre: 50 % des Preises ({p}). Unter 5 Jahren kostenlos - nicht mitzählen. Ab 10,5 Jahren Erwachsenenpreis."};
   var totEl=document.getElementById('bk-total');
   function bkTotal(){
     if(!totEl||!trip||!trip.price) return;
@@ -297,7 +302,7 @@ const BK_KEY = '360590d7-7255-4b48-9bea-7e233b7fdfc1';
     ev.preventDefault();
     var L = lang; var M = MSG[lang] || MSG.en;
     var g=function(id){return document.getElementById(id).value.trim();};
-    var name=g('bk-name'), date=g('bk-date'), adults=g('bk-adults'), children=g('bk-children'), hotel=g('bk-hotel'), phone=g('bk-phone'), email=g('bk-email'), notes=g('bk-notes');
+    var name=g('bk-name'), date=g('bk-date'), adults=g('bk-adults'), children=g('bk-children'), infants=(document.getElementById('bk-infants')?document.getElementById('bk-infants').value.trim():'0'), hotel=g('bk-hotel'), phone=g('bk-phone'), email=g('bk-email'), notes=g('bk-notes');
     var missing=[];
     if(!name)missing.push('name');
     if(!date)missing.push('date');
@@ -316,8 +321,16 @@ const BK_KEY = '360590d7-7255-4b48-9bea-7e233b7fdfc1';
     var lines = L==='ar'
       ? ['مرحبا Rovana Trip، عايز أحجز: '+tripName, 'الاسم: '+name, 'التاريخ: '+date, 'كبار: '+adults, 'أطفال: '+children, 'الفندق: '+hotel, 'التليفون: '+phone]
       : ['Hi Rovana Trip, I want to book: '+tripName, 'Name: '+name, 'Date: '+date, 'Adults: '+adults, 'Children: '+children, 'Hotel: '+hotel, 'Phone: '+phone];
+    lines.push((L==='ar'?'رضع: ':'Infants: ')+infants);
     if(email) lines.push((L==='ar'?'\u0627\u0644\u0625\u064a\u0645\u064a\u0644: ':'Email: ')+email);
     if(notes) lines.push((L==='ar'?'\u0645\u0644\u0627\u062d\u0638\u0627\u062a: ':'Notes: ')+notes);
+    var _pr=trip.price[curr.toLowerCase()]||trip.price.eur;
+    var _tot=_pr*(parseInt(adults,10)||1)+_pr*0.5*(parseInt(children,10)||0);
+    var _TT=BT[L]||BT.en;
+    var _park=(trip.exc||[]).some(function(x){var s=String(x.en||'').toLowerCase();return s.indexOf('park')>-1||s.indexOf('protectorate')>-1;});
+    var _parkTxt=_park?_TT.park_boat:_TT.park_inc;
+    lines.push((L==='ar'?'الإجمالي: ':'Total: ')+fmt(curr,_tot));
+    lines.push(_parkTxt);
     var wa='https://wa.me/201070887170?text='+encodeURIComponent(lines.join('\n'));
     var win=window.open(wa,'_blank');
     setStatus('','sending');
@@ -329,7 +342,7 @@ const BK_KEY = '360590d7-7255-4b48-9bea-7e233b7fdfc1';
       'access_key': BK_KEY,
       'from_name': 'Rovana Trip website',
       'subject': 'Booking: '+trip.title.en+' - '+date,
-      'Trip': trip.title.en, 'Name': name, 'Date': date, 'Adults': adults, 'Children': children, 'Hotel': hotel, 'Phone': phone, 'Email': email, 'Notes': notes,
+      'Trip': trip.title.en, 'Name': name, 'Date': date, 'Adults': adults, 'Children': children, 'Infants': infants, 'Hotel': hotel, 'Phone': phone, 'Email': email, 'Notes': notes, 'Total': fmt(curr,_tot), 'Park fees': _parkTxt,
       'botcheck': false
     })}).then(function(r){return r.json();}).then(function(j){
       if(String(j.success)!=='true') throw new Error(j.message||'failed');
