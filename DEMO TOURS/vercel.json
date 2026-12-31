@@ -69,6 +69,10 @@
       "destination": "/i18n/:lang-trip-:slug.html"
     },
     {
+      "source": "/trip/:slug",
+      "destination": "/trip-:slug.html"
+    },
+    {
       "source": "/:lang(ar|ru|it|tr|de)/trip.html",
       "has": [
         {
