@@ -112,7 +112,7 @@ footer nav a{margin:0 6px;display:inline-block;font-size:13px}
 <div class="wrap">
   <a class="back" id="back" href="/all-trips" data-page="all-trips">&larr; Tüm turlar</a>
   <img class="hero" id="hero" src="/images/sea-ras-mohamed.jpg.jpeg" alt="Tekneyle Ras Mohamed">
-  <div class="gal"><a href="/images/safari-ras-mohamed.jpg.jpeg" target="_blank" rel="noopener"><img src="/images/safari-ras-mohamed.jpg.jpeg" alt="Tekneyle Ras Mohamed" loading="lazy"></a><a href="/images/sea-ras-mohamed.jpg.jpeg" target="_blank" rel="noopener"><img src="/images/sea-ras-mohamed.jpg.jpeg" alt="Tekneyle Ras Mohamed" loading="lazy"></a><a href="/images/ras-mohamed-reef.jpg" target="_blank" rel="noopener"><img src="/images/ras-mohamed-reef.jpg" alt="Tekneyle Ras Mohamed" loading="lazy"></a></div>
+  <div class="gal"><a href="/images/safari-ras-mohamed.jpg.jpeg" target="_blank" rel="noopener"><img src="/images/t/safari-ras-mohamed.jpg.jpeg" alt="Tekneyle Ras Mohamed" loading="lazy"></a><a href="/images/sea-ras-mohamed.jpg.jpeg" target="_blank" rel="noopener"><img src="/images/t/sea-ras-mohamed.jpg.jpeg" alt="Tekneyle Ras Mohamed" loading="lazy"></a><a href="/images/ras-mohamed-reef.jpg" target="_blank" rel="noopener"><img src="/images/t/ras-mohamed-reef.jpg" alt="Tekneyle Ras Mohamed" loading="lazy"></a></div>
   
   <h1 id="title">Tekneyle Ras Mohamed</h1>
   <p class="desc" id="desc">Tekne + Beyaz Ada + Şnorkel</p>
@@ -176,6 +176,7 @@ footer nav a{margin:0 6px;display:inline-block;font-size:13px}
       <textarea id="bk-notes" name="notes" rows="3"></textarea>
       <input class="bk-hp" id="bk-honey" name="_honey" type="text" tabindex="-1" autocomplete="off">
       <button class="bk-submit" id="bk-submit" type="submit" data-en="Send my booking" data-ar="ابعت الحجز" data-ru="Отправить заявку" data-it="Invia la prenotazione" data-tr="Rezervasyonu gönder" data-de="Buchung senden">Send my booking</button>
+      <p class="bk-legal" style="margin:12px 0 0;font-size:12px;line-height:1.5;color:#5b6b7c;text-align:center" data-en="We usually reply on WhatsApp within a few hours &middot; Egyptian licensed tour operator - Commercial Register 26093, licence valid to 20 February 2027" data-ar="بنرد عادة على واتساب في خلال ساعات &middot; منظم سياحة مصري مرخّص - سجل تجاري 26093، والرخصة سارية لحد 20 فبراير 2027" data-ru="Обычно отвечаем в WhatsApp в течение нескольких часов &middot; Лицензированный туроператор Египта - Торговый реестр 26093, лицензия действует до 20 февраля 2027" data-it="Di solito rispondiamo su WhatsApp entro poche ore &middot; Tour operator egiziano autorizzato - Registro imprese 26093, licenza valida fino al 20 febbraio 2027" data-tr="WhatsApp'ta genellikle birkaç saat içinde yanıt veriyoruz &middot; Mısır lisanslı tur operatörü - Ticaret Sicili 26093, lisans 20 Şubat 2027'ye kadar geçerli" data-de="Wir antworten in der Regel innerhalb weniger Stunden auf WhatsApp &middot; Ägyptischer lizenzierter Reiseveranstalter - Handelsregister 26093, Lizenz gültig bis 20. Februar 2027">WhatsApp'ta genellikle birkaç saat içinde yanıt veriyoruz &middot; Mısır lisanslı tur operatörü - Ticaret Sicili 26093, lisans 20 Şubat 2027'ye kadar geçerli</p>
       <div class="bk-status" id="bk-status"></div>
     </form>
   </div>
@@ -277,10 +278,10 @@ const BK_KEY = '360590d7-7255-4b48-9bea-7e233b7fdfc1';
     if(!totEl||!trip||!trip.price) return;
     var pr=trip.price[curr.toLowerCase()]||trip.price.eur;
     var ad=parseInt(a.value,10)||1, ch=parseInt(c.value,10)||0;
-    var total=pr*ad+pr*0.5*ch;
+    var total=pr*ad+Math.round(pr*0.5)*ch;
     var T=BT[lang]||BT.en;
     var park=(trip.exc||[]).some(function(x){var s=String(x.en||'').toLowerCase();return s.indexOf('park')>-1||s.indexOf('protectorate')>-1;});
-    totEl.innerHTML='<span>'+T.total+':</span> <b>'+fmt(curr,total)+'</b><em>'+(park?T.park_boat:T.park_inc)+'</em>';
+    totEl.innerHTML='<span>'+T.total+':</span> <b>'+fmt(curr,total)+'</b>'+(park?'<em>'+T.park_boat+'</em>':'');
   }
   window.__bkTotal=bkTotal;
   a.addEventListener('change',bkTotal); c.addEventListener('change',bkTotal);
@@ -329,7 +330,7 @@ const BK_KEY = '360590d7-7255-4b48-9bea-7e233b7fdfc1';
     if(email) lines.push((L==='ar'?'\u0627\u0644\u0625\u064a\u0645\u064a\u0644: ':'Email: ')+email);
     if(notes) lines.push((L==='ar'?'\u0645\u0644\u0627\u062d\u0638\u0627\u062a: ':'Notes: ')+notes);
     var _pr=trip.price[curr.toLowerCase()]||trip.price.eur;
-    var _tot=_pr*(parseInt(adults,10)||1)+_pr*0.5*(parseInt(children,10)||0);
+    var _tot=_pr*(parseInt(adults,10)||1)+Math.round(_pr*0.5)*(parseInt(children,10)||0);
     var _TT=BT[L]||BT.en;
     var _park=(trip.exc||[]).some(function(x){var s=String(x.en||'').toLowerCase();return s.indexOf('park')>-1||s.indexOf('protectorate')>-1;});
     var _parkTxt=_park?_TT.park_boat:_TT.park_inc;

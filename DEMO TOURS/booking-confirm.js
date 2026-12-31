@@ -231,7 +231,7 @@
 
   function totalOf(ti, d) {
     var ad = parseInt(d.adults, 10) || 1, ch = parseInt(d.children, 10) || 0;
-    return ti.price * ad + ti.price * 0.5 * ch;
+    return ti.price * ad + Math.round(ti.price * 0.5) * ch;
   }
 
   function buildMessage(d, ti, T, L, ref, total) {
