@@ -39,7 +39,7 @@
       mailFail: 'نسخة الإيميل ما اتبعتتش - ابعت رسالة الواتساب.',
       msgHead: 'طلب حجز - روفانا تريب', msgRef: 'رقم الحجز',
       msgConfirm: 'أكد الحجز بالرد بـ OK.',
-      adults: 'كبار', adult: 'فرد', children: 'أطفال (5-10.5)', child: 'طفل (5-10.5)', infants: 'رضع', infant: 'رضيع',
+      adults: 'كبار', adult: 'فرد', children: 'أطفال \u2066(5-10.5)\u2069', child: 'طفل \u2066(5-10.5)\u2069', infants: 'رضع', infant: 'رضيع',
       missing: 'ناقص: ', badEmail: 'الإيميل مش مظبوط، راجعه.'
     },
     ru: {
@@ -198,6 +198,17 @@
     return { slug: t.slug, title: title, titleEn: (t.title && t.title.en) || title, curr: c, price: price, park: park, pickup: pickup };
   }
 
+  var RANGE = /(\d{1,2}:\d{2}[\u2010-\u2015\-]\d{1,2}:\d{2})/g;
+
+  // Keep time ranges like 07:30-08:30 in reading order inside RTL text.
+  function isoText(v) {
+    return String(v == null ? '' : v).replace(RANGE, '\u2066$1\u2069');
+  }
+
+  function isoHTML(v) {
+    return esc(v).replace(RANGE, '<bdi dir="ltr">$1</bdi>');
+  }
+
   var STRIP = ['pickup', 'pick-up', 'pick up', 'abholung', 'трансфер', 'al\u0131\u015f', '\u0627\u0644\u0627\u0633\u062a\u0644\u0627\u0645', 'transfer'];
 
   function stripLabel(v) {
@@ -225,13 +236,13 @@
 
   function buildMessage(d, ti, T, L, ref, total) {
     var rows = [];
-    rows.push('\ud83e\uddfe ' + T.msgHead);
+    rows.push(T.msgHead);
     rows.push(T.msgRef + ': ' + ref);
     rows.push(T.trip + ': ' + ti.title);
     rows.push(T.date + ': ' + fmtDate(d.date, L));
     rows.push(T.people + ': ' + peopleText(d, T));
     rows.push(T.hotel + ': ' + d.hotel);
-    if (ti.pickup) rows.push(T.pickup + ': ' + ti.pickup);
+    if (ti.pickup) rows.push(T.pickup + ': ' + (L === 'ar' ? isoText(ti.pickup) : ti.pickup));
     rows.push(T.total + ': ' + money(ti.curr, total));
     if (ti.park) rows.push(T.park + ': ' + T.parkPay);
     rows.push(T.name + ': ' + d.name);
@@ -250,7 +261,7 @@
     row(T.date, esc(fmtDate(d.date, L)));
     row(T.people, esc(peopleText(d, T)));
     row(T.total, esc(money(ti.curr, total)), true);
-    if (ti.pickup) row(T.pickup, esc(ti.pickup));
+    if (ti.pickup) row(T.pickup, L === 'ar' ? isoHTML(ti.pickup) : esc(ti.pickup));
     if (ti.park) row(T.park, esc(T.parkPay));
     row(T.hotel, esc(d.hotel));
     return '<div class="rv-rows">' + out.join('') + '</div>';
