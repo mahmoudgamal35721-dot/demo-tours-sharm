@@ -185,7 +185,7 @@ function fixLinks(l){
   var cb=[].slice.call(document.querySelectorAll('.curr-btn')).filter(function(b){return b.textContent.indexOf(curr)>=0;})[0];
   if(cb)cb.classList.add('active');
   fixLinks(L);
-  try{ history.replaceState(null,'',L==='en'?'/all-trips.html':'/'+L+'/all-trips'); }catch(e){}
+  try{ history.replaceState(null,'',L==='en'?'/all-trips':'/'+L+'/all-trips'); }catch(e){}
 })();
 </script>
 <script>
