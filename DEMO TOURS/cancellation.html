@@ -50,6 +50,8 @@ footer nav{margin-top:10px}
 footer nav a{color:#0a2e4d;text-decoration:none;font-weight:700;font-size:13px;margin:0 6px;display:inline-block}
 @media(min-width:700px){h1{font-size:34px}}
 </style>
+<style>html.rt-pre body{visibility:hidden}</style>
+<script>document.documentElement.className+=' rt-pre';setTimeout(function(){document.documentElement.classList.remove('rt-pre')},1500);</script>
 </head>
 <body>
 <header>
@@ -96,7 +98,9 @@ function linkify(){
     el.innerHTML=h;
   });
 }
+function __rtLang(l){return pageUrl(l,SLUG);}
 function setLang(l,e){
+  if(l!==lang){ location.href=__rtLang(l); return; }
   lang=l;
   document.querySelectorAll('[data-'+l+']').forEach(function(el){el.textContent=el.getAttribute('data-'+l);});
   if(l!=='en'&&l!=='ar'){document.querySelectorAll('[data-en]').forEach(function(el){if(!el.hasAttribute('data-'+l))el.textContent=el.getAttribute('data-en');});}
@@ -116,6 +120,7 @@ function setLang(l,e){
   setLang(L,{target:btn||null});
   if(btn)btn.classList.add('active');
   fixLinks(L);
+  document.documentElement.classList.remove('rt-pre');
 })();
 </script>
 </body>

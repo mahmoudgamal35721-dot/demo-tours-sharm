@@ -116,7 +116,7 @@ footer nav a{margin:0 6px;display:inline-block;font-size:13px}
 <nav><a data-page="all-trips" href="/all-trips" data-en="All trips" data-ar="كل الرحلات" data-ru="Все туры" data-it="Tutti i tour" data-tr="Tüm turlar" data-de="Alle Touren">All trips</a> <a data-page="about" href="/about" data-en="About" data-ar="عننا" data-ru="О нас" data-it="Chi siamo" data-tr="Hakkımızda" data-de="Über uns">About</a> <a data-page="contact" href="/contact" data-en="Contact" data-ar="اتصل بنا" data-ru="Контакты" data-it="Contatti" data-tr="İletişim" data-de="Kontakt">Contact</a> <a data-page="terms" href="/terms" data-en="Terms" data-ar="الشروط" data-ru="Условия" data-it="Termini" data-tr="Koşullar" data-de="AGB">Terms</a> <a data-page="cancellation" href="/cancellation" data-en="Cancellation and refund" data-ar="الإلغاء والاسترداد" data-ru="Отмена и возврат" data-it="Cancellazione e rimborso" data-tr="İptal ve iade" data-de="Stornierung und Erstattung">Cancellation and refund</a> <a data-page="privacy" href="/privacy" data-en="Privacy" data-ar="الخصوصية" data-ru="Конфиденциальность" data-it="Privacy" data-tr="Gizlilik" data-de="Datenschutz">Privacy</a></nav>
 </footer>
 <script>
-let curr='EUR', lang='en';
+let curr=(function(){try{var c=localStorage.getItem('rt_curr');return ['EUR','USD','EGP'].indexOf(c)>=0?c:'EUR';}catch(e){return 'EUR';}})(), lang='en';
 const labels={en:'',ar:'',ru:'',it:'',tr:'',de:''};
 function fmt(c,v){ return c==='EUR' ? v+'€' : (c==='USD' ? '$'+v : v+' EGP'); }
 function renderPrices(){
@@ -139,7 +139,9 @@ function renderWa(){
     hero.href='https://wa.me/201070887170?text='+encodeURIComponent(msg);
   }
 }
+function __rtLang(l){var b='/';return (l==='en'?'':('/'+l))+b;}
 function setLang(l,e){
+  if(l!==lang){ location.href=__rtLang(l); return; }
   lang=l;
   document.querySelectorAll('[data-'+l+']').forEach(el=>{el.textContent=el.getAttribute('data-'+l)});
   if(l!=='en' && l!=='ar'){
@@ -155,6 +157,7 @@ function setLang(l,e){
 }
 function setCurr(c, e){
   curr=c;
+  try{localStorage.setItem('rt_curr',c);}catch(err){}
   document.querySelectorAll('.curr-btn').forEach(b=>b.classList.remove('active'));
   if(e && e.target) e.target.classList.add('active');
   renderPrices();
