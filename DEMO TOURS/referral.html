@@ -212,6 +212,7 @@ html[lang="ar"] .h2{line-height:1.35}
 <nav><a data-page="referral" href="/referral" data-en="Bring 10, get a free trip" data-ar="عرض العشرة" data-ru="Приведи 10" data-it="Porta 10" data-tr="10 kişi getir" data-de="10 bringen">Bring 10, get a free trip</a> <a data-page="about" href="/about" data-en="About" data-ar="عننا" data-ru="О нас" data-it="Chi siamo" data-tr="Hakkımızda" data-de="Über uns">About</a> <a data-page="contact" href="/contact" data-en="Contact" data-ar="اتصل بنا" data-ru="Контакты" data-it="Contatti" data-tr="İletişim" data-de="Kontakt">Contact</a> <a data-page="terms" href="/terms" data-en="Terms" data-ar="الشروط" data-ru="Условия" data-it="Termini" data-tr="Koşullar" data-de="AGB">Terms</a> <a data-page="cancellation" href="/cancellation" data-en="Cancellation and refund" data-ar="الإلغاء والاسترداد" data-ru="Отмена и возврат" data-it="Cancellazione e rimborso" data-tr="İptal ve iade" data-de="Stornierung und Erstattung">Cancellation and refund</a> <a data-page="privacy" href="/privacy" data-en="Privacy" data-ar="الخصوصية" data-ru="Конфиденциальность" data-it="Privacy" data-tr="Gizlilik" data-de="Datenschutz">Privacy</a></nav>
 </footer>
 <script>var SLUG='referral';</script>
+<script>var RT_TITLE={"en":"Bring 10, get a free trip | Rovana Trip","ar":"عرض العشرة: جيب 10 وخد رحلة مجانية | روفانا تريب","ru":"Приведи 10 — получи бесплатный тур | Rovana Trip","it":"Porta 10 persone, ricevi un tour gratis | Rovana Trip","tr":"10 kişi getir, bir tur hediye | Rovana Trip","de":"Bring 10 – eine Tour gratis | Rovana Trip"};var RT_DESC={"en":"Bring 10 people who take a trip with Rovana Trip and get one trip free. Ask us for your personal code on WhatsApp or by email. Offer runs 1 January to 30 April 2027.","ar":"جيب 10 أفراد يحجزوا رحلة مع روفانا تريب وخد رحلة مجانية. اطلب الكود الشخصي بتاعك على واتساب أو بالإيميل. العرض من 1 يناير 2027 لحد 30 أبريل 2027.","ru":"Приведи 10 человек, которые поедут с Rovana Trip, и получи один тур бесплатно. Попросите свой код в WhatsApp или по почте. Акция с 1 января по 30 апреля 2027.","it":"Porta 10 persone che prenotano un'escursione con Rovana Trip e ricevi un tour gratis. Chiedi il tuo codice personale su WhatsApp o via email. Offerta dal 1 gennaio al 30 aprile 2027.","tr":"Rovana Trip ile tur yapan 10 kişi getir, bir tur hediye kazan. Kişisel kodunu WhatsApp'tan veya e-postayla isteyin. Kampanya 1 Ocak - 30 Nisan 2027.","de":"Bring 10 Personen, die eine Tour mit Rovana Trip buchen, und erhalten Sie eine Tour gratis. Fragen Sie Ihren persönlichen Code per WhatsApp oder E-Mail an. Aktion vom 1. Januar bis 30. April 2027."};</script>
 <script>
 var lang='en';
 function pageUrl(l,p){return p==='home'?(l==='en'?'/':'/'+l):(l==='en'?'/'+p:'/'+l+'/'+p);}
@@ -238,6 +239,11 @@ function setLang(l,e){
   if(e&&e.target)e.target.classList.add('active');
   document.documentElement.dir=l==='ar'?'rtl':'ltr';
   document.documentElement.lang=l;
+  document.title=RT_TITLE[l]||RT_TITLE.en;
+  var __md=document.querySelector('meta[name=description]'); if(__md)__md.setAttribute('content',RT_DESC[l]||RT_DESC.en);
+  var __og=document.querySelector('meta[property="og:title"]'); if(__og)__og.setAttribute('content',RT_TITLE[l]||RT_TITLE.en);
+  var __tw=document.querySelector('meta[name="twitter:title"]'); if(__tw)__tw.setAttribute('content',RT_TITLE[l]||RT_TITLE.en);
+  var __od=document.querySelector('meta[property="og:description"]'); if(__od)__od.setAttribute('content',RT_DESC[l]||RT_DESC.en);
   fixLinks(l);
   linkify();
   try{history.replaceState(null,'',pageUrl(l,SLUG));}catch(err){}
