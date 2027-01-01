@@ -182,6 +182,8 @@ function fixLinks(l){
   var btn=[].slice.call(document.querySelectorAll('.lang-btn')).filter(function(b){return b.textContent.trim().toLowerCase()===L;})[0];
   setLang(L,{target:btn||null});
   if(btn) btn.classList.add('active');
+  var cb=[].slice.call(document.querySelectorAll('.curr-btn')).filter(function(b){return b.textContent.indexOf(curr)>=0;})[0];
+  if(cb)cb.classList.add('active');
   fixLinks(L);
   try{ history.replaceState(null,'',langHome(L)); }catch(e){}
 })();
