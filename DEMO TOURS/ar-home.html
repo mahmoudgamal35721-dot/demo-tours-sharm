@@ -139,7 +139,7 @@ function renderWa(){
 }
 function __rtLang(l){var b='/';return (l==='en'?'':('/'+l))+b;}
 function setLang(l,e){
-  if(l!==lang){ location.href=__rtLang(l); return; }
+  if(l!==lang){ var u=__rtLang(l); if(u!==location.pathname){ location.href=u; return; } }
   lang=l;
   document.querySelectorAll('[data-'+l+']').forEach(el=>{el.textContent=el.getAttribute('data-'+l)});
   if(l!=='en' && l!=='ar'){

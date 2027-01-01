@@ -358,7 +358,7 @@ const BK_KEY = '360590d7-7255-4b48-9bea-7e233b7fdfc1';
   });
 })();
 function rtLangPath(l){var p=location.pathname.replace(/^\/(ar|ru|it|tr|de)(?=\/|$)/,'');if(p==='/index.html')p='/';if(/\/trip\.html$/.test(p)){var s=new URLSearchParams(location.search).get('t')||'';p='/trip/'+s;}return (l==='en'?'':('/'+l))+(p==='/'?'':p);}
-function setLang(l,e){ if(l!==lang){ location.href=rtLangPath(l); return; } document.querySelectorAll('.lang-btn').forEach(function(b){b.classList.remove('active');}); var b2=[].slice.call(document.querySelectorAll('.lang-btn')).filter(function(b){return b.textContent.trim().toLowerCase()===l;})[0]; if(b2)b2.classList.add('active'); render(); }
+function setLang(l,e){ if(l!==lang){ var u=rtLangPath(l); if(u!==location.pathname){ location.href=u; return; } } lang=l; document.querySelectorAll('.lang-btn').forEach(function(b){b.classList.remove('active');}); var b2=[].slice.call(document.querySelectorAll('.lang-btn')).filter(function(b){return b.textContent.trim().toLowerCase()===l;})[0]; if(b2)b2.classList.add('active'); render(); }
 function setCurr(c,e){ curr=c; try{localStorage.setItem('rt_curr',c);}catch(err){} document.querySelectorAll('.curr-btn').forEach(function(b){b.classList.remove('active');}); if(e&&e.target)e.target.classList.add('active'); render(); }
 render();
 
